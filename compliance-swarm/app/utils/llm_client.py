@@ -1,66 +1,107 @@
 """
 llm_client.py
-Wrapper around the Gemini API using the new google-genai SDK.
-Exposes one function: call_llm(prompt) -> str
-Uses tenacity for retry/back-off on rate-limit errors.
+
+Wrapper around the Gemini free-tier API, shared by all agents.
+Exposes:
+  - call_llm(prompt: str, label: str = "") -> str          (text-only call)
+  - call_llm_with_image(prompt: str, image_path: str) -> str (multimodal call)
+  - clean_json_text(raw: str) -> str
+
+Uses the current 'google-genai' SDK. The older 'google-generativeai' package
+is deprecated by Google as of 2026 — don't switch back to it.
 """
 
 import os
+import time
 from google import genai
-from tenacity import (
-    retry,
-    stop_after_attempt,
-    wait_exponential,
-    retry_if_exception_type,
-)
-from dotenv import load_dotenv
+from google.genai import errors
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
-load_dotenv()
-
-_api_key = os.getenv("GEMINI_API_KEY")
-if not _api_key:
-    raise EnvironmentError(
-        "GEMINI_API_KEY is not set. Copy .env.example to .env and fill it in."
+API_KEY = os.environ.get("GEMINI_API_KEY")
+if not API_KEY:
+    raise RuntimeError(
+        "GEMINI_API_KEY not found. Create a .env file in the project root "
+        "(copy .env.example) and paste your free API key from "
+        "aistudio.google.com into it."
     )
 
-_client = genai.Client(api_key=_api_key)
+client = genai.Client(api_key=API_KEY)
+
+MODEL_NAME = "gemini-2.5-flash"
+
+# Just for visibility while testing - how many calls has this run made so far.
+call_count = 0
 
 
 class RateLimitError(Exception):
-    """Raised when Gemini returns a rate-limit / quota-exceeded response."""
-
-
-def _is_rate_limit(exc: Exception) -> bool:
-    msg = str(exc).lower()
-    return any(k in msg for k in ("429", "resource_exhausted", "rate", "quota"))
+    pass
 
 
 @retry(
+    stop=stop_after_attempt(4),
+    wait=wait_exponential(multiplier=2, min=2, max=30),
     retry=retry_if_exception_type(RateLimitError),
-    wait=wait_exponential(multiplier=1, min=2, max=30),
-    stop=stop_after_attempt(3),
-    reraise=True,
 )
-def call_llm(prompt: str) -> str:
-    """
-    Send prompt to gemini-2.5-flash and return the text response.
+def call_llm(prompt: str, label: str = "") -> str:
+    """Text-only call to Gemini. Retries with backoff on rate limits (429)."""
+    global call_count
+    call_count += 1
+    start = time.time()
+    print(f"  -> [LLM CALL #{call_count}] {label} ... sending request to {MODEL_NAME}")
 
-    Retries up to 3 times with exponential back-off on rate-limit errors.
-    All other exceptions propagate immediately.
-
-    Args:
-        prompt: Full text prompt to send to the model.
-
-    Returns:
-        The model's text response as a plain string.
-    """
     try:
-        response = _client.models.generate_content(
-            model="gemini-2.5-flash",
+        response = client.models.generate_content(
+            model=MODEL_NAME,
             contents=prompt,
         )
-        return response.text
-    except Exception as exc:
-        if _is_rate_limit(exc):
-            raise RateLimitError(str(exc)) from exc
+    except errors.APIError as e:
+        if getattr(e, "code", None) == 429:
+            print("     rate limit hit (429), retrying with backoff...")
+            raise RateLimitError(str(e))
         raise
+
+    elapsed = time.time() - start
+    print(f"     done in {elapsed:.1f}s")
+    return response.text
+
+
+@retry(
+    stop=stop_after_attempt(4),
+    wait=wait_exponential(multiplier=2, min=2, max=30),
+    retry=retry_if_exception_type(RateLimitError),
+)
+def call_llm_with_image(prompt: str, image_path: str, label: str = "") -> str:
+    """
+    Multimodal call to Gemini: sends an image file alongside a text prompt.
+    Used by Agent 1 when the input is a diagram image instead of text.
+    """
+    global call_count
+    call_count += 1
+    start = time.time()
+    print(f"  -> [LLM CALL #{call_count}] {label} (image input) ... sending request to {MODEL_NAME}")
+
+    try:
+        uploaded_file = client.files.upload(file=image_path)
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=[uploaded_file, prompt],
+        )
+    except errors.APIError as e:
+        if getattr(e, "code", None) == 429:
+            print("     rate limit hit (429), retrying with backoff...")
+            raise RateLimitError(str(e))
+        raise
+
+    elapsed = time.time() - start
+    print(f"     done in {elapsed:.1f}s")
+    return response.text
+
+
+def clean_json_text(raw: str) -> str:
+    """Strips ```json fences if the model wraps its output in markdown."""
+    text = raw.strip()
+    if text.startswith("```"):
+        text = text.split("```")[1]
+        if text.startswith("json"):
+            text = text[4:]
+    return text.strip()
