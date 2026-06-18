@@ -1,8 +1,282 @@
 [
   {
-    "id": "placeholder",
-    "source": "GDPR / ISO 27001",
-    "title": "Placeholder — to be populated by Member B",
-    "summary": "Member B will replace this file with ~40 real clause entries per Prompt 2a."
+    "id": "gdpr_art44_transfer",
+    "source": "GDPR Article 44",
+    "title": "General principle for transfers",
+    "summary": "Personal data of EU residents can only be transferred outside the European Economic Area (EEA) if the recipient country ensures an adequate level of data protection or if appropriate safeguards are put in place.",
+    "category": "Data residency / cross-border transfer"
+  },
+  {
+    "id": "gdpr_art45_adequacy",
+    "source": "GDPR Article 45",
+    "title": "Transfers on the basis of an adequacy decision",
+    "summary": "Data transfers to a third country are permitted without specific authorization if the European Commission has decided that the country ensures an adequate level of protection for personal data.",
+    "category": "Data residency / cross-border transfer"
+  },
+  {
+    "id": "gdpr_art46_safeguards",
+    "source": "GDPR Article 46",
+    "title": "Transfers subject to appropriate safeguards",
+    "summary": "In the absence of an adequacy decision, personal data may be transferred to a third country only if the controller has provided appropriate safeguards, such as Standard Contractual Clauses (SCCs) or Binding Corporate Rules (BCRs).",
+    "category": "Data residency / cross-border transfer"
+  },
+  {
+    "id": "iso_27001_a18_1_5",
+    "source": "ISO 27001 Control A.18.1.5",
+    "title": "Regulation of cryptographic controls",
+    "summary": "Ensure compliance with all relevant national and international agreements, laws, and regulations regarding the cross-border transfer of cryptographic technologies and personal information.",
+    "category": "Data residency / cross-border transfer"
+  },
+  {
+    "id": "gdpr_art49_exceptions",
+    "source": "GDPR Article 49",
+    "title": "Derogations for specific situations",
+    "summary": "Cross-border transfers without adequacy or safeguards are permitted only under strict exceptions, such as explicit user consent, performance of a contract, or important public interest reasons.",
+    "category": "Data residency / cross-border transfer"
+  },
+  {
+    "id": "iso_27001_a13_2_1",
+    "source": "ISO 27001 Control A.13.2.1",
+    "title": "Information transfer policies and procedures",
+    "summary": "Formal transfer policies, procedures, and controls must be in place to protect the transfer of information through all types of communication facilities, especially cross-border or third-party lines.",
+    "category": "Data residency / cross-border transfer"
+  },
+  {
+    "id": "gdpr_art32_encryption",
+    "source": "GDPR Article 32(1)(a)",
+    "title": "Pseudonymisation and encryption of personal data",
+    "summary": "Technical security measures must include the pseudonymisation and encryption of personal data to protect against unauthorized access and maintain confidentiality during processing.",
+    "category": "Encryption at rest and in transit"
+  },
+  {
+    "id": "iso_27001_a10_1_1",
+    "source": "ISO 27001 Control A.10.1.1",
+    "title": "Policy on the use of cryptographic controls",
+    "summary": "A clear policy on the use of cryptographic controls for protection of information must be developed and implemented, covering key management, encryption algorithms, and strength requirements.",
+    "category": "Encryption at rest and in transit"
+  },
+  {
+    "id": "iso_27001_a13_2_3",
+    "source": "ISO 27001 Control A.13.2.3",
+    "title": "Information transfer in transit",
+    "summary": "Information in transit over public or untrusted networks must be protected from interception, copying, modification, routing damage, or destruction using appropriate transit encryption (e.g., TLS/HTTPS).",
+    "category": "Encryption at rest and in transit"
+  },
+  {
+    "id": "iso_27001_a14_1_2",
+    "source": "ISO 27001 Control A.14.1.2",
+    "title": "Securing application services on public networks",
+    "summary": "Information involved in application services passing over public networks must be protected from fraudulent activity, contract dispute, and unauthorized disclosure and modification using encryption.",
+    "category": "Encryption at rest and in transit"
+  },
+  {
+    "id": "gdpr_art25_design",
+    "source": "GDPR Article 25",
+    "title": "Data protection by design and by default",
+    "summary": "Incorporate data protection safeguards, such as encryption and data minimization, into the design of systems, applications, and services from the earliest stages of development.",
+    "category": "Encryption at rest and in transit"
+  },
+  {
+    "id": "iso_27001_a18_1_1",
+    "source": "ISO 27001 Control A.18.1.1",
+    "title": "Identification of applicable legislation",
+    "summary": "All relevant legislative, regulatory, and contractual requirements, including data protection laws and specific security standards, must be explicitly identified, documented, and kept up-to-date for each information system.",
+    "category": "Encryption at rest and in transit"
+  },
+  {
+    "id": "gdpr_art6_lawful_basis",
+    "source": "GDPR Article 6",
+    "title": "Lawfulness of processing",
+    "summary": "Processing of personal data is only lawful if at least one legal basis applies, such as explicit user consent, performance of a contract, compliance with a legal obligation, or legitimate interest.",
+    "category": "Consent and lawful basis for processing"
+  },
+  {
+    "id": "gdpr_art7_consent",
+    "source": "GDPR Article 7",
+    "title": "Conditions for consent",
+    "summary": "Where processing is based on consent, the organization must be able to demonstrate that the user consented, and users must have the right to withdraw their consent easily at any time.",
+    "category": "Consent and lawful basis for processing"
+  },
+  {
+    "id": "gdpr_art9_special_data",
+    "source": "GDPR Article 9",
+    "title": "Processing of special categories of personal data",
+    "summary": "Processing of sensitive personal data (e.g., health data, biometric data, race, political opinions) is prohibited unless specific exceptions are met, such as explicit user consent or vital health interests.",
+    "category": "Consent and lawful basis for processing"
+  },
+  {
+    "id": "gdpr_art13_info",
+    "source": "GDPR Article 13",
+    "title": "Information to be provided to the data subject",
+    "summary": "When collecting personal data, organizations must clearly explain to users how their data will be used, who it will be shared with, how long it will be kept, and their rights in plain language.",
+    "category": "Consent and lawful basis for processing"
+  },
+  {
+    "id": "iso_27001_a18_1_4",
+    "source": "ISO 27001 Control A.18.1.4",
+    "title": "Privacy and protection of personally identifiable information",
+    "summary": "Personal data (PII) must be protected as required by relevant legislation and regulation. This requires setting up clear policies for lawful collection, processing limits, and user consent mechanisms.",
+    "category": "Consent and lawful basis for processing"
+  },
+  {
+    "id": "gdpr_art8_children",
+    "source": "GDPR Article 8",
+    "title": "Conditions applicable to child's consent",
+    "summary": "For online services offered directly to children under 16, processing is lawful only if consent is given or authorized by the holder of parental responsibility for the child.",
+    "category": "Consent and lawful basis for processing"
+  },
+  {
+    "id": "gdpr_art5_retention",
+    "source": "GDPR Article 5(1)(e)",
+    "title": "Storage limitation",
+    "summary": "Personal data must be kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed.",
+    "category": "Data retention and deletion limits"
+  },
+  {
+    "id": "gdpr_art17_erasure",
+    "source": "GDPR Article 17",
+    "title": "Right to erasure ('right to be forgotten')",
+    "summary": "Data subjects have the right to obtain from the controller the erasure of personal data concerning them without undue delay when the data is no longer necessary or consent is withdrawn.",
+    "category": "Data retention and deletion limits"
+  },
+  {
+    "id": "iso_27001_a8_3_2",
+    "source": "ISO 27001 Control A.8.3.2",
+    "title": "Disposal of media",
+    "summary": "Media containing sensitive or personal information must be disposed of securely and safely when no longer required, in accordance with formal disposal procedures (e.g., secure shredding or degaussing).",
+    "category": "Data retention and deletion limits"
+  },
+  {
+    "id": "iso_27001_a11_2_7",
+    "source": "ISO 27001 Control A.11.2.7",
+    "title": "Clear desk and clear screen policy",
+    "summary": "A clear desk policy for physical papers and removable storage media, and a clear screen policy for information processing facilities, must be adopted to prevent unauthorized access and exposure.",
+    "category": "Data retention and deletion limits"
+  },
+  {
+    "id": "iso_27001_a12_4_2",
+    "source": "ISO 27001 Control A.12.4.2",
+    "title": "Protection of log information",
+    "summary": "Logging facilities and log information must be protected against tampering and unauthorized access, and system logs should be retained for an agreed period to support forensic investigations.",
+    "category": "Data retention and deletion limits"
+  },
+  {
+    "id": "gdpr_art25_minimization",
+    "source": "GDPR Article 25(2)",
+    "title": "Data minimization by default",
+    "summary": "By default, only personal data which are necessary for each specific purpose of the processing should be processed. This applies to the amount of data collected, extent of processing, and storage period.",
+    "category": "Data retention and deletion limits"
+  },
+  {
+    "id": "gdpr_art25_access",
+    "source": "GDPR Article 25",
+    "title": "Default accessibility limitations",
+    "summary": "Implement measures to ensure that personal data is not made accessible to an indefinite number of persons without the user's consent or active intervention.",
+    "category": "Access control and least privilege"
+  },
+  {
+    "id": "iso_27001_a9_1_1",
+    "source": "ISO 27001 Control A.9.1.1",
+    "title": "Access control policy",
+    "summary": "An access control policy must be established, documented, and reviewed based on business security and data protection requirements, limiting access to systems and services to authorized users.",
+    "category": "Access control and least privilege"
+  },
+  {
+    "id": "iso_27001_a9_2_3",
+    "source": "ISO 27001 Control A.9.2.3",
+    "title": "Management of privileged access rights",
+    "summary": "The allocation and use of privileged access rights (such as admin or root credentials) must be restricted, tightly controlled, and regularly reviewed to prevent abuse.",
+    "category": "Access control and least privilege"
+  },
+  {
+    "id": "iso_27001_a9_4_1",
+    "source": "ISO 27001 Control A.9.4.1",
+    "title": "Information access restriction",
+    "summary": "Access to information and application system functions must be restricted in accordance with the access control policy, ensuring users only see data necessary for their role.",
+    "category": "Access control and least privilege"
+  },
+  {
+    "id": "iso_27001_a9_4_2",
+    "source": "ISO 27001 Control A.9.4.2",
+    "title": "Secure log-on procedures",
+    "summary": "Where required by the access control policy, access to systems and applications must be controlled by a secure log-on procedure (e.g., multi-factor authentication, strong passwords).",
+    "category": "Access control and least privilege"
+  },
+  {
+    "id": "gdpr_art32_confidentiality",
+    "source": "GDPR Article 32(1)(b)",
+    "title": "Confidentiality and integrity of systems",
+    "summary": "Ensure the ongoing confidentiality, integrity, availability, and resilience of processing systems and services, including access restriction to authorized employees.",
+    "category": "Access control and least privilege"
+  },
+  {
+    "id": "gdpr_art33_notification",
+    "source": "GDPR Article 33",
+    "title": "Notification of a personal data breach to the supervisory authority",
+    "summary": "In the case of a personal data breach, the controller must notify the competent supervisory authority without undue delay and, where feasible, not later than 72 hours after having become aware of it.",
+    "category": "Breach notification requirements"
+  },
+  {
+    "id": "gdpr_art34_communication",
+    "source": "GDPR Article 34",
+    "title": "Communication of a personal data breach to the data subject",
+    "summary": "When the personal data breach is likely to result in a high risk to the rights and freedoms of natural persons, the controller must communicate the personal data breach to the data subject without undue delay.",
+    "category": "Breach notification requirements"
+  },
+  {
+    "id": "iso_27001_a16_1_1",
+    "source": "ISO 27001 Control A.16.1.1",
+    "title": "Responsibilities and procedures for security incidents",
+    "summary": "Management responsibilities and procedures must be established to ensure a quick, effective, and orderly response to information security incidents, including reporting channels and analysis.",
+    "category": "Breach notification requirements"
+  },
+  {
+    "id": "iso_27001_a16_1_5",
+    "source": "ISO 27001 Control A.16.1.5",
+    "title": "Response to information security incidents",
+    "summary": "Information security incidents must be responded to in accordance with the documented procedures, and the recovery/remediation steps must be logged and monitored.",
+    "category": "Breach notification requirements"
+  },
+  {
+    "id": "iso_27001_a12_4_1",
+    "source": "ISO 27001 Control A.12.4.1",
+    "title": "Event logging",
+    "summary": "Event logs recording user activities, exceptions, faults, and information security events must be produced, kept, and regularly reviewed to identify potential data breaches early.",
+    "category": "Breach notification requirements"
+  },
+  {
+    "id": "gdpr_art28_processor",
+    "source": "GDPR Article 28",
+    "title": "Processor obligations",
+    "summary": "Where processing is to be carried out on behalf of a controller, the controller must use only processors providing sufficient guarantees to implement appropriate technical and organizational measures.",
+    "category": "Third-party / processor obligations"
+  },
+  {
+    "id": "gdpr_art28_contract",
+    "source": "GDPR Article 28(3)",
+    "title": "Processor contracts",
+    "summary": "Processing by a processor must be governed by a binding contract or legal act under Union or Member State law that sets out the subject-matter, duration, nature, and purpose of processing.",
+    "category": "Third-party / processor obligations"
+  },
+  {
+    "id": "iso_27001_a15_1_1",
+    "source": "ISO 27001 Control A.15.1.1",
+    "title": "Information security policy for supplier relationships",
+    "summary": "Information security requirements for mitigating the risks associated with supplier access to the organization's assets must be agreed upon and documented with each supplier.",
+    "category": "Third-party / processor obligations"
+  },
+  {
+    "id": "iso_27001_a15_1_2",
+    "source": "ISO 27001 Control A.15.1.2",
+    "title": "Addressing security within supplier agreements",
+    "summary": "All relevant information security requirements must be established and agreed upon with each supplier that may access, process, store, communicate, or provide IT infrastructure components.",
+    "category": "Third-party / processor obligations"
+  },
+  {
+    "id": "iso_27001_a15_2_1",
+    "source": "ISO 27001 Control A.15.2.1",
+    "title": "Monitoring and review of supplier services",
+    "summary": "Organizations must regularly monitor, review, and audit supplier service delivery to ensure compliance with agreed information security levels, SLA terms, and contract terms.",
+    "category": "Third-party / processor obligations"
   }
 ]
