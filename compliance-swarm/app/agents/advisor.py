@@ -28,6 +28,44 @@ def generate_mitigations(findings: list[dict]) -> dict:
                 ]
             }
     """
-    raise NotImplementedError(
-        "Member D: implement generate_mitigations() per Prompt 4."
+    mitigated_findings = []
+
+    for finding in findings:
+
+        violation = finding.get("violation", "").lower()
+
+        if "encryption" in violation:
+            fix = "Enable encryption for data at rest and in transit."
+
+        elif "authentication" in violation:
+            fix = "Implement strong authentication and role-based access control."
+
+        elif "logging" in violation:
+            fix = "Enable audit logging and retain logs securely."
+
+        elif "backup" in violation:
+            fix = "Configure automated backups and disaster recovery procedures."
+
+        else:
+            fix = "Review the violated compliance clause and apply recommended controls."
+
+        finding["mitigation"] = fix
+        mitigated_findings.append(finding)
+
+    total = len(mitigated_findings)
+
+    if total == 0:
+        score = 100
+    else:
+        score = max(0, 100 - total * 10)
+
+    summary = (
+        f"Detected {total} compliance findings. "
+        f"Overall compliance score: {score}/100."
     )
+
+    return {
+        "overall_score": score,
+        "summary": summary,
+        "findings": mitigated_findings
+    }
