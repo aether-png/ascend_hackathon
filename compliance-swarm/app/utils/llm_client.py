@@ -1,11 +1,12 @@
 """
 llm_client.py
-Thin wrapper around the Gemini API with retry/backoff on rate-limit errors.
-Uses tenacity for automatic retries so a transient 429 never crashes a live demo.
+Wrapper around the Gemini API using the new google-genai SDK.
+Exposes one function: call_llm(prompt) -> str
+Uses tenacity for retry/back-off on rate-limit errors.
 """
 
 import os
-import google.generativeai as genai
+from google import genai
 from tenacity import (
     retry,
     stop_after_attempt,
@@ -19,20 +20,19 @@ load_dotenv()
 _api_key = os.getenv("GEMINI_API_KEY")
 if not _api_key:
     raise EnvironmentError(
-        "GEMINI_API_KEY is not set. Add it to your .env file."
+        "GEMINI_API_KEY is not set. Copy .env.example to .env and fill it in."
     )
 
-genai.configure(api_key=_api_key)
-_model = genai.GenerativeModel("gemini-2.5-flash")
+_client = genai.Client(api_key=_api_key)
 
 
 class RateLimitError(Exception):
-    """Raised when Gemini returns a 429 / resource-exhausted response."""
+    """Raised when Gemini returns a rate-limit / quota-exceeded response."""
 
 
 def _is_rate_limit(exc: Exception) -> bool:
     msg = str(exc).lower()
-    return "429" in msg or "resource_exhausted" in msg or "rate" in msg
+    return any(k in msg for k in ("429", "resource_exhausted", "rate", "quota"))
 
 
 @retry(
@@ -43,23 +43,22 @@ def _is_rate_limit(exc: Exception) -> bool:
 )
 def call_llm(prompt: str) -> str:
     """
-    Send *prompt* to Gemini 2.5 Flash and return the text response.
+    Send prompt to gemini-2.5-flash and return the text response.
 
-    Retries up to 3 times with exponential back-off when a rate-limit error
-    is detected.  All other exceptions propagate immediately.
+    Retries up to 3 times with exponential back-off on rate-limit errors.
+    All other exceptions propagate immediately.
 
     Args:
-        prompt: The full text prompt to send to the model.
+        prompt: Full text prompt to send to the model.
 
     Returns:
         The model's text response as a plain string.
-
-    Raises:
-        RateLimitError: After 3 failed retries due to rate limiting.
-        Exception: Any non-rate-limit error from the Gemini SDK.
     """
     try:
-        response = _model.generate_content(prompt)
+        response = _client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+        )
         return response.text
     except Exception as exc:
         if _is_rate_limit(exc):

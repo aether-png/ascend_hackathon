@@ -1,8 +1,18 @@
 # ComplianceSwarm — Team Context & Collaboration Guide
 
-> **Read this first before touching any code.**  
-> This file explains the project structure, how the pipeline fits together,
-> what each member owns, how to test independently, and how to integrate.
+> **Read this first before touching any code.**
+
+---
+
+## ⚠️ Critical: Read before installing anything
+
+**The `google-generativeai` package (old SDK) is fully deprecated and broken.**  
+`llm_client.py` has already been updated to use the new `google-genai` package.  
+`requirements.txt` already lists `google-genai`. Just run `pip install -r requirements.txt` and you're fine.
+
+**API key setup:**  
+Every member needs a free Gemini API key from [aistudio.google.com](https://aistudio.google.com).  
+Put it in a `.env` file (copy from `.env.example`). Never commit it to git.
 
 ---
 
