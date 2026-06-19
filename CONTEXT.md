@@ -38,17 +38,20 @@ Input (text / image)
 
 | Branch | Purpose |
 |--------|---------|
-| `main` | **Do not touch.** Protected. Integration happens here only when all agents are ready. |
-| `member_a` | Member A's work — Agent 1 |
-| `member_b` | Member B's work — Agent 2 ← *you are here* |
+| `main` | **Protected integration branch. This is now the default branch on GitHub.** Created from `member_b`'s tip (it had the most progress: scaffold + Agent 1 + Agent 2 at the time). All PRs target this branch. |
+| `member-a-extractor` | Member A's work — Agent 1 |
+| `member_b` | Member B's work — Agent 2 |
 | `member_c` | Member C's work — Agent 3 |
-| `member_d` | Member D's work — Agent 4 |
-| `member_e` | Member E's work — Frontend + wiring |
+| `mitigation-advisor` | Member D's work — Agent 4 |
+| `frontEnd_Integ` | Member E's work — Frontend + wiring |
 
 **Workflow:**  
 1. Work only on your own branch.  
-2. When your agent is done and tested, open a PR into `main`.  
-3. Member E merges everything into `main` for the final integration.
+2. Before opening a PR, rebase onto the latest `main`:  
+   `git checkout <your_branch> && git pull origin main:main && git rebase main`  
+3. When your agent is done and tested, open a PR into `main` — on GitHub's PR creation screen, double check the base branch dropdown says `main` before submitting.  
+4. Member E merges everything into `main` for final integration.
+
 
 ---
 
@@ -204,3 +207,25 @@ uvicorn app.main:app --reload --port 8000
 3. **`chroma_store/`** is generated at runtime by Agent 2 — it's git-ignored, don't commit it.
 4. **Batch LLM calls** — one call per agent, not one per component. We're on free tier.
 5. **`llm_client.py` is shared** — if you need to change it, tell everyone first.
+
+---
+
+## Agent 2 implementation notes (Member B)
+
+`rag.py` builds a local persistent ChromaDB store on first import (`./chroma_store`),
+using ChromaDB's default embedding model (`all-MiniLM-L6-v2`, downloaded once, ~79MB,
+cached locally — no API key, zero LLM calls). Clauses are loaded from
+`app/data/clauses.json` and indexed once; the collection is reused on every
+subsequent run. `retrieve_relevant_clauses(component, top_k=4)` returns the
+top-k most relevant clauses for a single component via pure local vector search.
+Tested standalone via `python -m app.agents.rag`.
+
+## Agent 3 implementation notes (Member C)
+
+`auditor.py` makes a single batched call to `call_llm` (gemini-2.5-flash) — all
+components and their retrieved clauses are sent together in one prompt, not
+one call per component. The prompt explicitly instructs the model to omit
+components with no violations rather than returning empty/null entries for them.
+Response is defensively stripped of markdown code fences before `json.loads`,
+since Gemini occasionally wraps JSON output in ```` ```json ```` blocks despite
+being told not to. Tested standalone via `python -m app.agents.auditor`.
